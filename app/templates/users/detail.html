@@ -1,0 +1,11 @@
+<h2>Профиль пользователя: {{ profile.username }}</h2>
+<ul>
+    <li><strong>Email:</strong> {{ profile.email }}</li>
+    <li><strong>Телефон:</strong> {{ profile.phone }}</li>
+    <li><strong>Фамилия:</strong> {{ profile.surname|default:"—" }}</li>
+</ul>
+
+<!-- Кнопка редактирования только для владельца "талона" -->
+{% if user.pk == profile.pk %}
+    <a href="{% url 'update' pk=profile.pk %}">Редактировать мои данные</a>
+{% endif %}

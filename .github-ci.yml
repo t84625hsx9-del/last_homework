@@ -1,0 +1,20 @@
+image: python:3.11
+
+before_script:
+  - pip install -r requirements.txt
+
+# Описываем стадию тестирования
+test_project:
+  script:
+    - python3 manage.py test
+  rules:
+    # 1. Автоматический запуск в ветке master (или main)
+    - if: $CI_COMMIT_BRANCH == "master" || $CI_COMMIT_BRANCH == "main"
+      when: always
+
+    # 2. Ручной запуск в Merge Request (MR)
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: manual
+
+    # Во всех остальных случаях не запускать
+    - when: never

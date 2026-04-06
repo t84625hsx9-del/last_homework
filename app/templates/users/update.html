@@ -1,0 +1,7 @@
+<h2>Настройки профиля</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }} <!-- Тут только те поля, что ты разрешил в Meta -->
+    <button type="submit">Сохранить</button>
+</form>
+<a href="{% url 'profile' pk=user.pk %}">Назад в профиль</a>

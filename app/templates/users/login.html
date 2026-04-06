@@ -1,0 +1,7 @@
+<h2>Вход в систему</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }} <!-- Django покажет поля для Email и Пароля -->
+    <button type="submit">Войти</button>
+</form>
+<p>Нет аккаунта? <a href="{% url 'signup' %}">Зарегистрироваться</a></p>
